@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mobilee Qatar | Everything You Need in One Place</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body class="home-page">
   <div class="top-strip">
@@ -23,7 +27,7 @@
       <input name="q" placeholder="Search for products, brands and more...">
       <button aria-label="Search">🔍</button>
     </form>
-    <a class="header-link account-link" href="#">👤 <span><small>Hello, Sign in</small><strong>My Account ⌄</strong></span></a>
+    <a class="header-link account-link" href="contact_us.html">💬 <span><small>Need Help?</small><strong>Support &amp; Repair</strong></span></a>
     <a class="header-link" href="wishlist.html">♡ <span>Wishlist <em id="wishlist-count">0</em></span></a>
     <a class="header-link cart-link home-cart-link" href="cart.html">
       <span class="cart-icon-wrap">🛒<em id="cart-count">0</em></span>
@@ -32,18 +36,36 @@
   </header>
 
   <nav class="nav-bar home-nav">
-    <a class="all-cats" href="products.html">☰ &nbsp; All Categories ⌄</a>
-    <a href="products.html?category=Mobiles">📱 &nbsp;Mobiles</a>
-    <a href="products.html?category=Accessories">🎧 &nbsp;Accessories</a>
-    <a href="products.html?category=Electronics">💻 &nbsp;Electronics</a>
-    <a href="products.html?category=Audio">♫ &nbsp;Audio</a>
-    <a href="products.html?category=Wearables">⌚ &nbsp;Wearables</a>
-    <a href="products.html?category=Services">🛠️ &nbsp;Services</a>
+    <div class="cat-menu-wrap">
+      <a class="all-cats" href="products.html" aria-haspopup="true" aria-expanded="false">☰ &nbsp; All Categories ▾</a>
+      <div class="cat-dropdown" role="menu">
+        <a href="products.html">🛍️ All Products</a>
+        <a href="products.html?category=Mobiles">📱 Mobiles</a>
+        <a href="products.html?category=Accessories">🎧 Accessories</a>
+        <a href="products.html?category=Electronics">💻 Electronics</a>
+        <a href="products.html?category=Audio">♫ Audio</a>
+        <a href="products.html?category=Wearables">⌚ Wearables</a>
+        <a href="products.html?category=Services">🛠️ Repair Services</a>
+        <hr>
+        <a href="cart.html">🛒 Shopping Cart</a>
+        <a href="wishlist.html">♡ Wishlist</a>
+        <a href="checkout.html">✓ Checkout</a>
+        <a href="contact_us.html">💬 Contact &amp; Support</a>
+      </div>
+    </div>
+    <a href="index.html">Home</a>
+    <a href="products.html?category=Mobiles">📱 Mobiles</a>
+    <a href="products.html?category=Accessories">🎧 Accessories</a>
+    <a href="products.html?category=Electronics">💻 Electronics</a>
+    <a href="products.html?category=Audio">♫ Audio</a>
+    <a href="products.html?category=Wearables">⌚ Wearables</a>
+    <a href="products.html?category=Services">🛠️ Services</a>
+    <a class="nav-right-link" href="contact_us.html">💬 Contact Us</a>
   </nav>
 
   <main class="home-main">
     <section class="home-hero">
-      <img class="home-hero-bg" src="images/hero-banner.jpg" alt="Mobilee Qatar Shopping">
+      <img class="home-hero-bg" src="images/hero-banner.jpg" alt="Mobilee Qatar Shopping" fetchpriority="high" decoding="async">
       <div class="home-hero-overlay"></div>
       <button class="hero-arrow left" type="button" aria-label="Previous slide">‹</button>
       <div class="home-hero-copy">
@@ -64,11 +86,11 @@
     </section>
 
     <section class="home-cats">
-      <a class="home-cat-card" href="products.html?category=Mobiles"><div class="cat-thumb"><img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=240" alt="Mobiles"></div><b>Mobiles</b></a>
-      <a class="home-cat-card" href="products.html?category=Accessories"><div class="cat-thumb"><img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=240" alt="Accessories"></div><b>Accessories</b></a>
-      <a class="home-cat-card" href="products.html?category=Electronics"><div class="cat-thumb"><img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=240" alt="Electronics"></div><b>Electronics</b></a>
-      <a class="home-cat-card" href="products.html?category=Audio"><div class="cat-thumb"><img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=240" alt="Audio"></div><b>Audio</b></a>
-      <a class="home-cat-card" href="products.html?category=Wearables"><div class="cat-thumb"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=240" alt="Wearables"></div><b>Smart Watches</b></a>
+      <a class="home-cat-card" href="products.html?category=Mobiles"><div class="cat-thumb"><img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=360&auto=format&fit=crop&q=85" alt="Mobiles" loading="lazy" decoding="async"></div><b>Mobiles</b></a>
+      <a class="home-cat-card" href="products.html?category=Accessories"><div class="cat-thumb"><img src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=360&auto=format&fit=crop&q=85" alt="Accessories" loading="lazy" decoding="async"></div><b>Accessories</b></a>
+      <a class="home-cat-card" href="products.html?category=Electronics"><div class="cat-thumb"><img src="https://images.unsplash.com/photo-1525004277915-9e455d05ca5d?w=360&auto=format&fit=crop&q=85" alt="Electronics" loading="lazy" decoding="async"></div><b>Electronics</b></a>
+      <a class="home-cat-card" href="products.html?category=Audio"><div class="cat-thumb"><img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=360&auto=format&fit=crop&q=85" alt="Audio" loading="lazy" decoding="async"></div><b>Audio</b></a>
+      <a class="home-cat-card" href="products.html?category=Wearables"><div class="cat-thumb"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=360&auto=format&fit=crop&q=85" alt="Wearables" loading="lazy" decoding="async"></div><b>Smart Watches</b></a>
       <a class="home-cat-card" href="products.html?category=Services"><div class="cat-thumb all-cat-icon"><span>🛠️</span></div><b>Services</b></a>
     </section>
 
@@ -86,9 +108,9 @@
       <div class="flash-grid">
         <article class="deal-card">
           <span class="deal-badge">-25%</span>
-          <a class="deal-img" href="product-details.html?id=1"><img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400" alt="Smartphone 128GB"></a>
+          <a class="deal-img" href="product-details.html?id=1"><img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=600&auto=format&fit=crop&q=85" alt="Smartphone 128GB" loading="lazy" decoding="async"></a>
           <div class="deal-body">
-            <h3>Smartphone 128GB</h3>
+            <h3><a href="product-details.html?id=1">Smartphone 128GB</a></h3>
             <div class="deal-rating">★ <b>4.8</b> <small>(2,416)</small></div>
             <div class="deal-foot">
               <div class="deal-price"><strong>QAR 749</strong><del>QAR 999</del></div>
@@ -99,9 +121,9 @@
 
         <article class="deal-card">
           <span class="deal-badge">-40%</span>
-          <a class="deal-img" href="product-details.html?id=2"><img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=400" alt="Wireless Earbuds"></a>
+          <a class="deal-img" href="product-details.html?id=2"><img src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=600&auto=format&fit=crop&q=85" alt="Wireless Earbuds" loading="lazy" decoding="async"></a>
           <div class="deal-body">
-            <h3>Wireless Earbuds</h3>
+            <h3><a href="product-details.html?id=2">Wireless Earbuds</a></h3>
             <div class="deal-rating">★ <b>4.7</b> <small>(1,983)</small></div>
             <div class="deal-foot">
               <div class="deal-price"><strong>QAR 99</strong><del>QAR 165</del></div>
@@ -112,9 +134,9 @@
 
         <article class="deal-card">
           <span class="deal-badge">-35%</span>
-          <a class="deal-img" href="product-details.html?id=3"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" alt="Smart Watch"></a>
+          <a class="deal-img" href="product-details.html?id=3"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=85" alt="Smart Watch" loading="lazy" decoding="async"></a>
           <div class="deal-body">
-            <h3>Smart Watch</h3>
+            <h3><a href="product-details.html?id=3">Smart Watch</a></h3>
             <div class="deal-rating">★ <b>4.6</b> <small>(1,205)</small></div>
             <div class="deal-foot">
               <div class="deal-price"><strong>QAR 149</strong><del>QAR 229</del></div>
@@ -125,9 +147,9 @@
 
         <article class="deal-card">
           <span class="deal-badge">-30%</span>
-          <a class="deal-img" href="product-details.html?id=4"><img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400" alt="Wireless Headphones"></a>
+          <a class="deal-img" href="product-details.html?id=4"><img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600&auto=format&fit=crop&q=85" alt="Wireless Headphones" loading="lazy" decoding="async"></a>
           <div class="deal-body">
-            <h3>Wireless Headphones</h3>
+            <h3><a href="product-details.html?id=4">Wireless Headphones</a></h3>
             <div class="deal-rating">★ <b>4.7</b> <small>(890)</small></div>
             <div class="deal-foot">
               <div class="deal-price"><strong>QAR 199</strong><del>QAR 285</del></div>
@@ -138,9 +160,9 @@
 
         <article class="deal-card">
           <span class="deal-badge">-25%</span>
-          <a class="deal-img" href="product-details.html?id=7"><img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400" alt="Bluetooth Speaker"></a>
+          <a class="deal-img" href="product-details.html?id=7"><img src="https://images.unsplash.com/photo-1525004277915-9e455d05ca5d?w=600&auto=format&fit=crop&q=85" alt="Bluetooth Speaker" loading="lazy" decoding="async"></a>
           <div class="deal-body">
-            <h3>Bluetooth Speaker</h3>
+            <h3><a href="product-details.html?id=7">Bluetooth Speaker</a></h3>
             <div class="deal-rating">★ <b>4.5</b> <small>(205)</small></div>
             <div class="deal-foot">
               <div class="deal-price"><strong>QAR 189</strong><del>QAR 249</del></div>
@@ -151,9 +173,9 @@
 
         <article class="deal-card">
           <span class="deal-badge">-35%</span>
-          <a class="deal-img" href="product-details.html?id=8"><img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?w=400" alt="Fast Power Bank"></a>
+          <a class="deal-img" href="product-details.html?id=8"><img src="https://images.unsplash.com/photo-1593941707874-ef25b8b4a92b?w=600&auto=format&fit=crop&q=85" alt="Fast Power Bank" loading="lazy" decoding="async"></a>
           <div class="deal-body">
-            <h3>Fast Power Bank</h3>
+            <h3><a href="product-details.html?id=8">Fast Power Bank</a></h3>
             <div class="deal-rating">★ <b>4.7</b> <small>(178)</small></div>
             <div class="deal-foot">
               <div class="deal-price"><strong>QAR 119</strong><del>QAR 185</del></div>
@@ -171,7 +193,7 @@
           <small>Latest Smartphones<br>&amp; Flagship Devices</small>
           <span class="hpromo-btn">Shop Now →</span>
         </div>
-        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300" alt="Mobiles">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop&q=85" alt="Mobiles" loading="lazy" decoding="async">
       </a>
       <a class="hpromo hpromo-peach" href="products.html?category=Accessories">
         <div class="hpromo-copy">
@@ -179,7 +201,7 @@
           <small>Earbuds, Chargers<br>&amp; Power Banks</small>
           <span class="hpromo-btn">Shop Now →</span>
         </div>
-        <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=300" alt="Accessories">
+        <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=600&auto=format&fit=crop&q=85" alt="Accessories" loading="lazy" decoding="async">
       </a>
       <a class="hpromo hpromo-lime" href="products.html?category=Electronics">
         <div class="hpromo-copy">
@@ -187,7 +209,7 @@
           <small>Speakers, Audio &amp;<br>Smart Watches</small>
           <span class="hpromo-btn">Shop Now →</span>
         </div>
-        <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=300" alt="Electronics">
+        <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600&auto=format&fit=crop&q=85" alt="Electronics" loading="lazy" decoding="async">
       </a>
       <a class="hpromo hpromo-green" href="products.html?category=Services">
         <div class="hpromo-copy">
@@ -195,7 +217,7 @@
           <small>Screen, Battery &amp;<br>Software Support</small>
           <span class="hpromo-btn">Book Now →</span>
         </div>
-        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=300" alt="Mobile Services">
+        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&auto=format&fit=crop&q=85" alt="Mobile Services" loading="lazy" decoding="async">
       </a>
     </section>
 
@@ -215,17 +237,18 @@
     </a>
     <div>
       <b>Shop By</b>
-      <a href="products.html">All Categories</a>
-      <a href="products.html">New Arrivals</a>
-      <a href="products.html">Best Sellers</a>
-      <a href="products.html">Deals &amp; Offers</a>
+      <a href="products.html">All Products</a>
+      <a href="products.html?category=Mobiles">Mobiles</a>
+      <a href="products.html?category=Accessories">Accessories</a>
+      <a href="products.html?category=Electronics">Electronics</a>
+      <a href="products.html?category=Services">Repair Services</a>
     </div>
     <div>
       <b>Customer Care</b>
-      <a href="#">Help Center</a>
-      <a href="#">Track Your Order</a>
-      <a href="#">Returns &amp; Refunds</a>
-      <a href="contact_us.html">Contact Us</a>
+      <a href="cart.html">Shopping Cart</a>
+      <a href="wishlist.html">My Wishlist</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="contact_us.html">Contact &amp; Support</a>
     </div>
     <div>
       <b>About Mobilee</b>

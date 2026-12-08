@@ -1,29 +1,53 @@
 const WHATSAPP_NUMBER = "919995715997";
 const catalog = {
-  1:{name:"Galaxy Smartphone 128GB",price:749,image:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=300"},
-  2:{name:"Wireless Earbuds Pro",price:99,image:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=300"},
+  1:{name:"Galaxy Smartphone 128GB",price:749,image:"https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=300"},
+  2:{name:"Wireless Earbuds Pro",price:99,image:"https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=300"},
   3:{name:"Smart Watch Series 8",price:149,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300"},
-  4:{name:"Wireless Headphones",price:199,image:"https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300"},
-  5:{name:"Premium Smartphone 256GB",price:2499,image:"https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=300"},
+  4:{name:"Wireless Headphones",price:199,image:"https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=300"},
+  5:{name:"Premium Smartphone 256GB",price:2499,image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300"},
   6:{name:"Studio Wireless Headset",price:329,image:"https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=300"},
-  7:{name:"Portable Bluetooth Speaker",price:189,image:"https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=300"},
-  8:{name:"Fast Charge Power Bank",price:119,image:"https://images.unsplash.com/photo-1580910051074-3eb694886505?w=300"},
+  7:{name:"Portable Bluetooth Speaker",price:189,image:"https://images.unsplash.com/photo-1525004277915-9e455d05ca5d?w=300"},
+  8:{name:"Fast Charge Power Bank",price:119,image:"https://images.unsplash.com/photo-1593941707874-ef25b8b4a92b?w=300"},
   9:{name:"Screen Replacement Service",price:199,image:"https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=300"},
   10:{name:"Battery Replacement Service",price:129,image:"https://images.unsplash.com/photo-1597740985671-2a8a3b80502e?w=300"}
 };
 function getWishlist(){try{return JSON.parse(localStorage.getItem("mobileeWishlist")||"[]")}catch(e){return []}}
 function saveWishlist(list){localStorage.setItem("mobileeWishlist",JSON.stringify(list));syncWishlistUI()}
 function syncWishlistUI(){const list=getWishlist();document.querySelectorAll("#wishlist-count").forEach(el=>el.textContent=list.length);document.querySelectorAll(".wishlist-btn").forEach(btn=>{const on=list.includes(String(btn.dataset.id));btn.classList.toggle("active",on);btn.textContent=on?"♥":"♡";btn.setAttribute("aria-pressed",on?"true":"false")})}
-function toggleWishlist(id){const key=String(id);const list=getWishlist();const idx=list.indexOf(key);if(idx>=0)list.splice(idx,1);else list.push(key);saveWishlist(list);renderWishlist()}
+function showToast(msg,type="success",actionHtml=""){
+  let stack=document.querySelector(".toast-stack");
+  if(!stack){stack=document.createElement("div");stack.className="toast-stack";stack.setAttribute("aria-live","polite");document.body.appendChild(stack)}
+  const t=document.createElement("div");
+  t.className=`toast is-${type}`;
+  t.innerHTML=`<span>${msg}</span>${actionHtml}`;
+  stack.appendChild(t);
+  setTimeout(()=>{t.style.opacity="0";t.style.transition="opacity .2s";setTimeout(()=>t.remove(),220)},2800);
+}
+function toggleWishlist(id){const key=String(id);const list=getWishlist();const idx=list.indexOf(key);const added=idx<0;if(idx>=0)list.splice(idx,1);else list.push(key);saveWishlist(list);renderWishlist();const p=catalog[id];showToast(added?`Saved ${p?p.name:"item"} to wishlist`:`Removed ${p?p.name:"item"} from wishlist`,"success",added?'<a href="wishlist.html">View</a>':"")}
 function getCart(){try{return JSON.parse(localStorage.getItem("mobileeCart")||"{}")}catch(e){return {}}}
 function saveCart(cart){localStorage.setItem("mobileeCart",JSON.stringify(cart));updateCount()}
 function updateCount(){const cart=getCart();const count=Object.values(cart).reduce((a,b)=>a+b,0);document.querySelectorAll("#cart-count").forEach(el=>el.textContent=count)}
-function addToCart(id,qty=1){const cart=getCart();cart[id]=(cart[id]||0)+qty;saveCart(cart);alert("Added to cart!")}
+function addToCart(id,qty=1,btn=null){
+  const p=catalog[id];
+  if(btn){
+    const prev=btn.innerHTML;
+    btn.classList.add("is-loading");
+    btn.innerHTML='<span class="btn-spinner" style="margin-right:0"></span>';
+    setTimeout(()=>{
+      const cart=getCart();cart[id]=(cart[id]||0)+qty;saveCart(cart);
+      btn.classList.remove("is-loading");btn.innerHTML=prev;
+      showToast(`Added ${p?p.name:"item"} to cart`,"success",'<a href="cart.html">View Cart</a>');
+    },220);
+    return;
+  }
+  const cart=getCart();cart[id]=(cart[id]||0)+qty;saveCart(cart);
+  showToast(`Added ${p?p.name:"item"} to cart`,"success",'<a href="cart.html">View Cart</a>');
+}
 document.addEventListener("DOMContentLoaded",()=>{
  updateCount();
  syncWishlistUI();
  document.querySelectorAll(".wishlist-btn").forEach(btn=>btn.addEventListener("click",()=>toggleWishlist(btn.dataset.id)));
- document.querySelectorAll(".add-cart").forEach(btn=>btn.addEventListener("click",()=>addToCart(btn.dataset.id,Number(document.getElementById("quantity")?.textContent||1))));
+ document.querySelectorAll(".add-cart").forEach(btn=>btn.addEventListener("click",()=>addToCart(btn.dataset.id,Number(document.getElementById("quantity")?.textContent||1),btn)));
  const params=new URLSearchParams(location.search);const wanted=params.get("category");const query=(params.get("q")||"").toLowerCase();
  const radios=document.querySelectorAll('input[name="category"]');
  if(wanted){radios.forEach(r=>{if(r.value.toLowerCase()===wanted.toLowerCase())r.checked=true});}
@@ -59,7 +83,7 @@ function renderCheckout(){
   const standardFee=subtotal>=200?0:15;
   target.innerHTML=`
     <div class="checkout-layout">
-      <form id="checkout-form" class="checkout-card checkout-form">
+      <form id="checkout-form" class="checkout-card checkout-form" novalidate>
         <h2>1. Delivery Details</h2>
         <div class="form-row">
           <label>Full Name<input type="text" id="co-name" required placeholder="e.g. Ahmed Al-Mansoor"></label>
@@ -94,7 +118,8 @@ function renderCheckout(){
           <label class="radio-card"><input type="radio" name="payment" value="Card on Delivery"><span><b>Card on Delivery</b><small>POS machine at your doorstep</small></span></label>
           <label class="radio-card"><input type="radio" name="payment" value="Online Card (Demo)"><span><b>Online Card (Demo)</b><small>Simulated card checkout</small></span></label>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px">Place Order &amp; Send via WhatsApp →</button>
+        <button type="submit" id="co-submit" class="btn btn-primary" style="width:100%;margin-top:8px">Complete Order via WhatsApp →</button>
+        <p id="co-status" class="form-status" hidden></p>
       </form>
       <aside class="checkout-card cart-summary">
         <h3>Order Summary</h3>
@@ -114,14 +139,39 @@ function renderCheckout(){
     document.getElementById("co-total").textContent=`QAR ${(subtotal+fee).toLocaleString()}`;
   };
   document.querySelectorAll('input[name="delivery"]').forEach(r=>r.addEventListener("change",updateTotals));
-  document.getElementById("checkout-form").addEventListener("submit",e=>{
+  const coForm=document.getElementById("checkout-form");
+  coForm.querySelectorAll("input,select,textarea").forEach(el=>el.addEventListener("input",()=>el.classList.remove("is-invalid")));
+  coForm.addEventListener("submit",e=>{
     e.preventDefault();
-    const name=document.getElementById("co-name").value.trim();
-    const phone=document.getElementById("co-phone").value.trim();
-    const email=document.getElementById("co-email").value.trim();
-    const area=document.getElementById("co-area").value;
-    const address=document.getElementById("co-address").value.trim();
+    const nameEl=document.getElementById("co-name");
+    const phoneEl=document.getElementById("co-phone");
+    const emailEl=document.getElementById("co-email");
+    const areaEl=document.getElementById("co-area");
+    const addressEl=document.getElementById("co-address");
+    const statusEl=document.getElementById("co-status");
+    const submitBtn=document.getElementById("co-submit");
+    const name=nameEl.value.trim();
+    const phone=phoneEl.value.trim();
+    const email=emailEl.value.trim();
+    const area=areaEl.value;
+    const address=addressEl.value.trim();
     const notes=document.getElementById("co-notes").value.trim();
+    const errors=[];
+    [nameEl,phoneEl,emailEl,addressEl].forEach(el=>el.classList.remove("is-invalid"));
+    if(name.length<2){errors.push("Please enter your full name.");nameEl.classList.add("is-invalid");}
+    if(phone.replace(/\D/g,"").length<8){errors.push("Please enter a valid phone number.");phoneEl.classList.add("is-invalid");}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){errors.push("Please enter a valid email address.");emailEl.classList.add("is-invalid");}
+    if(address.length<5){errors.push("Please enter your delivery address.");addressEl.classList.add("is-invalid");}
+    if(errors.length){
+      statusEl.className="form-status is-error";
+      statusEl.textContent=errors[0];
+      statusEl.hidden=false;
+      coForm.querySelector(".is-invalid")?.focus();
+      return;
+    }
+    statusEl.hidden=true;
+    submitBtn.classList.add("is-loading");
+    submitBtn.innerHTML='<span class="btn-spinner"></span>Processing Order...';
     const deliveryRadio=document.querySelector('input[name="delivery"]:checked');
     const deliveryLabel=deliveryRadio?.closest(".radio-card")?.querySelector("b")?.textContent||"Standard Delivery";
     const payment=document.querySelector('input[name="payment"]:checked')?.value||"Cash on Delivery";
@@ -152,24 +202,26 @@ function renderCheckout(){
       `*Total: QAR ${total.toLocaleString()}*`
     ].filter(Boolean).join("\n");
     const waUrl=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
-    window.open(waUrl,"_blank","noopener");
-    saveCart({});
-    target.innerHTML=`
-      <div class="checkout-card order-confirm">
-        <div class="confirm-badge">✓</div>
-        <h2>Order Confirmed!</h2>
-        <p>Thank you, <b>${name}</b>. Your order <b>${orderNo}</b> is ready to send via WhatsApp.</p>
-        <div class="confirm-meta">
-          <div><small>Delivery Area</small><b>${area}, Qatar</b></div>
-          <div><small>Payment Method</small><b>${payment}</b></div>
-          <div><small>Total Paid / Due</small><b>QAR ${total.toLocaleString()}</b></div>
-        </div>
-        <div class="confirm-actions">
-          <a class="btn btn-whatsapp" href="${waUrl}" target="_blank" rel="noopener">🟢 Send Order on WhatsApp</a>
-          <a class="btn btn-primary" href="products.html">Continue Shopping</a>
-          <a class="btn btn-yellow" href="index.html">Back to Home</a>
-        </div>
-      </div>`;
+    setTimeout(()=>{
+      window.open(waUrl,"_blank","noopener");
+      saveCart({});
+      target.innerHTML=`
+        <div class="checkout-card order-confirm">
+          <div class="confirm-badge">✓</div>
+          <h2>Order Confirmed!</h2>
+          <p>Thank you, <b>${name}</b>. Your order <b>${orderNo}</b> is ready to send via WhatsApp.</p>
+          <div class="confirm-meta">
+            <div><small>Delivery Area</small><b>${area}, Qatar</b></div>
+            <div><small>Payment Method</small><b>${payment}</b></div>
+            <div><small>Total Paid / Due</small><b>QAR ${total.toLocaleString()}</b></div>
+          </div>
+          <div class="confirm-actions">
+            <a class="btn btn-whatsapp" href="${waUrl}" target="_blank" rel="noopener">🟢 Send Order on WhatsApp</a>
+            <a class="btn btn-primary" href="products.html">Continue Shopping</a>
+            <a class="btn btn-yellow" href="index.html">Back to Home</a>
+          </div>
+        </div>`;
+    },450);
   });
 }
 
@@ -187,3 +239,30 @@ function renderWishlist(){
   }).join("");
   target.innerHTML=`<div class="product-grid" style="margin:0">${cards}</div>`;
 }
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const page=location.pathname.split("/").pop()||"index.html";
+  const cat=new URLSearchParams(location.search).get("category")||"";
+  document.querySelectorAll(".nav-bar > a").forEach(a=>{
+    const href=a.getAttribute("href")||"";
+    if(cat&&href===`products.html?category=${cat}`)a.classList.add("active");
+    else if(!cat&&href===page)a.classList.add("active");
+  });
+  const wrap=document.querySelector(".cat-menu-wrap");
+  const trigger=wrap?.querySelector(".all-cats");
+  if(wrap&&trigger){
+    trigger.addEventListener("click",e=>{
+      if(!wrap.classList.contains("open")){
+        e.preventDefault();
+        wrap.classList.add("open");
+        trigger.setAttribute("aria-expanded","true");
+      }
+    });
+    document.addEventListener("click",e=>{
+      if(!wrap.contains(e.target)){
+        wrap.classList.remove("open");
+        trigger.setAttribute("aria-expanded","false");
+      }
+    });
+  }
+});
